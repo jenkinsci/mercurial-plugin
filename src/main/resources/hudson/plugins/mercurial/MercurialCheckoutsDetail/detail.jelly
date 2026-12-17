@@ -1,0 +1,30 @@
+<?jelly escape-by-default='true'?>
+<j:jelly xmlns:j="jelly:core" xmlns:l="/lib/layout">
+  <l:dialog title="${%Mercurial checkouts}">
+    <table class="jenkins-table">
+      <thead>
+        <tr>
+          <th>${%Directory}</th>
+          <th>${%Branch}</th>
+          <th>${%Revision}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <j:forEach var="checkout" items="${it.checkouts}">
+          <tr>
+            <td>${checkout.subdir}</td>
+            <td>${checkout.branch}</td>
+            <td>${checkout.shortId}</td>
+          </tr>
+        </j:forEach>
+      </tbody>
+    </table>
+  </l:dialog>
+
+  <button class="jenkins-details__item" data-type="dialog-opener" data-dialog-id="${dialogId}">
+    <div class="jenkins-details__item__icon">
+      <l:icon src="${it.iconClassName}" />
+    </div>
+    <span>${it.displayName}</span>
+  </button>
+</j:jelly>
