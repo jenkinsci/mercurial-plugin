@@ -186,6 +186,9 @@ public class MercurialInstallation extends ToolInstallation implements
                 return FormValidation.error(x.getMessage());
             } catch (IOException x) {
                 return FormValidation.error(x, "should not happen");
+            } catch (RuntimeException x) {
+                String message = x.getMessage();
+                return FormValidation.error(message != null ? message : x.toString());
             }
         }
 
