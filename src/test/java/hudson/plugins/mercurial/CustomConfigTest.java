@@ -32,6 +32,7 @@ import java.io.File;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -59,7 +60,9 @@ class CustomConfigTest {
     void checkConfigReportsMalformedEscapeAsValidationError() {
         MercurialInstallation.DescriptorImpl d = r.jenkins.getDescriptorByType(MercurialInstallation.DescriptorImpl.class);
         assertEquals(FormValidation.Kind.OK, d.doCheckConfig("[format]\nusestore = false").kind);
-        assertEquals(FormValidation.Kind.ERROR, d.doCheckConfig("[x] \\:").kind);
+        FormValidation malformed = d.doCheckConfig("[x] \\:");
+        assertEquals(FormValidation.Kind.ERROR, malformed.kind);
+        assertTrue(malformed.getMessage().contains("Invalid custom configuration"), malformed.getMessage());
     }
 
     @Issue("JENKINS-5723")

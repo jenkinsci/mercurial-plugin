@@ -183,12 +183,11 @@ public class MercurialInstallation extends ToolInstallation implements
                 new Ini(new StringReader(value));
                 return FormValidation.ok();
             } catch (InvalidFileFormatException x) {
-                return FormValidation.error(x.getMessage());
+                return FormValidation.error(x, "Invalid custom configuration");
             } catch (IOException x) {
                 return FormValidation.error(x, "should not happen");
             } catch (RuntimeException x) {
-                String message = x.getMessage();
-                return FormValidation.error(message != null ? message : x.toString());
+                return FormValidation.error(x, "Invalid custom configuration");
             }
         }
 
