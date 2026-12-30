@@ -107,6 +107,16 @@ class HgExeFunctionalTest {
         }
     }
 
+    @Issue("JENKINS-67495")
+    @Test
+    void executableWithoutToolHome() throws Exception {
+        MercurialInstallation installation = new MercurialInstallation(
+                INSTALLATION, null, "custom-hg", false, true, null, false, null, null);
+        try (HgExe hgexe = new HgExe(installation, null, launcher, j.jenkins, listener, vars)) {
+            assertEquals(Collections.singletonList("custom-hg"), hgexe.seed(false).toList());
+        }
+    }
+
     @Issue("JENKINS-5723")
     @Test
     void customConfiguration() throws Exception {

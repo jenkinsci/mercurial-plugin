@@ -38,6 +38,7 @@ import hudson.EnvVars;
 import hudson.FilePath;
 import hudson.Launcher;
 import hudson.Launcher.ProcStarter;
+import hudson.Util;
 import hudson.model.AbstractBuild;
 import hudson.model.Node;
 import hudson.model.TaskListener;
@@ -202,10 +203,7 @@ public class HgExe implements AutoCloseable {
         } else {
             // TODO what about forEnvironment?
             final String toolHome = inst.forNode(node, listener).getHome();
-            if (toolHome == null) {
-                throw new IOException("Cannot determine tool home for " + inst);
-            }
-            b.add(inst.executableWithSubstitution(toolHome));
+            b.add(inst.executableWithSubstitution(Util.fixNull(toolHome)));
             if (allowDebug && inst.getDebug()) {
                 b.add("--debug");
             }
