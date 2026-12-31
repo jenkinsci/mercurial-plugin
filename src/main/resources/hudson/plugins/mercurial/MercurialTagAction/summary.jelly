@@ -1,8 +1,13 @@
 <?jelly escape-by-default='true'?>
-<j:jelly xmlns:j="jelly:core" xmlns:t="/lib/hudson">
-  <t:summary icon="/plugin/mercurial/images/logo.svg">
+<j:jelly xmlns:j="jelly:core" xmlns:l="/lib/layout" xmlns:t="/lib/hudson">
+  <l:userExperimentalFlag var="newBuildPage" flagClassName="jenkins.model.experimentalflags.NewBuildPageUserExperimentalFlag" />
 
-    <b>Revision</b>: ${it.id}
+  <!-- The new build page shows the revision in its details, see MercurialDetailFactory -->
+  <j:if test="${!newBuildPage}">
+    <t:summary icon="/plugin/mercurial/images/logo.svg">
 
-  </t:summary>
+      <b>Revision</b>: ${it.id}
+
+    </t:summary>
+  </j:if>
 </j:jelly>
